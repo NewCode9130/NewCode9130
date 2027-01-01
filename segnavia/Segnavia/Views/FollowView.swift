@@ -143,7 +143,7 @@ private struct EndMarker: MapContent {
 
     var body: some MapContent {
         if let last = path.last {
-            Marker("Arrivo", systemImage: "flag.checkered", coordinate: last.location).tint(.segnavia)
+            Marker("Arrivo", systemImage: "flag.checkered", coordinate: last.location).tint(Color.segnavia)
         }
     }
 }

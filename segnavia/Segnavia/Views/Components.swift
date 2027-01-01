@@ -48,7 +48,7 @@ struct EndpointMarkers: MapContent {
             Marker("Partenza", systemImage: "figure.walk", coordinate: first.location).tint(.green)
         }
         if path.count > 1, let last = path.last {
-            Marker("Arrivo", systemImage: "flag.checkered", coordinate: last.location).tint(.segnavia)
+            Marker("Arrivo", systemImage: "flag.checkered", coordinate: last.location).tint(Color.segnavia)
         }
     }
 }
@@ -132,9 +132,10 @@ struct RouteShape: Shape {
         let size = max(width, height)
         guard size > 0 else { return Path() }
         let factor = min(rect.width, rect.height) / size
-        let points = zip(xs, ys).map {
-            CGPoint(x: rect.midX + ($0 - minX - width / 2) * factor,
-                    y: rect.midY + ($1 - minY - height / 2) * factor)
+        let left = rect.midX - width * factor / 2
+        let top = rect.midY - height * factor / 2
+        let points = zip(xs, ys).map { x, y -> CGPoint in
+            CGPoint(x: left + (x - minX) * factor, y: top + (y - minY) * factor)
         }
         var line = Path()
         line.addLines(points)
